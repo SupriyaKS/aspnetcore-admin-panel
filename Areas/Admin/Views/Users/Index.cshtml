@@ -1,0 +1,68 @@
+@model List<AdminPanel.Models.ViewModels.UserRoleViewModel>
+
+<h2>User Management</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>UserName</th>
+            <th>Roles</th>
+            <th>Email Confirmed</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var user in Model)
+{
+    <tr>
+        <td>@user.Email</td>
+        <td>@user.UserName</td>
+        <td>@string.Join(", ", user.Roles)</td>
+        <td>
+            @(user.EmailConfirmed ? "✔" : "❌")
+        </td>
+        <td>
+            @(user.IsLocked ? "Locked" : "Active")
+        </td>
+        <td class="d-flex gap-2">
+            <!-- ROLE CHANGE -->
+            @if (user.UserName == User.Identity!.Name)
+            {
+                <span class="badge bg-secondary">Protected</span>
+            }
+            else
+            {
+            
+            <form asp-action="ChangeRole" method="post">
+                <input type="hidden" name="userId" value="@user.UserId" />
+                <select name="role" class="form-select form-select-sm">
+                    <option value="Admin" selected="@user.Roles.Contains("Admin")">Admin</option>
+                    <option value="User" selected="@user.Roles.Contains("User")">User</option>
+                </select>
+                <button class="btn btn-sm btn-primary mt-1">Update Role</button>
+            </form>
+
+            <!-- LOCK / UNLOCK -->
+            <form asp-action="ToggleLock" method="post">
+                <input type="hidden" name="userId" value="@user.UserId" />
+                <button class="btn btn-sm @(user.IsLocked ? "btn-success" : "btn-danger")">
+                    @(user.IsLocked ? "Unlock" : "Lock")
+                </button>
+            </form>
+            }
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

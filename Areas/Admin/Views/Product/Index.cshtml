@@ -1,0 +1,51 @@
+@model List<AdminPanel.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2>Products</h2>
+
+@if (User.IsInRole("Admin"))
+{
+    <a class="btn btn-primary mb-3" asp-action="Create">Add Product</a>
+}
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"]
+    </div>
+}
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Active</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Price.ToString("C")</td>
+            <td>@(item.IsActive ? "Yes" : "No")</td>
+            <td>@item.CreatedDate.ToShortDateString()</td>
+            <td>
+                @if(User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a><span> | </span> 
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                }
+                else
+                {
+                    <span class="text-muted">View Only</span>
+                }
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Admin</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+    <a class="navbar-brand text-white ms-3" href="/Admin/Admin/Dashboard">
+        Admin Panel
+    </a>
+
+    <form method="post" 
+      asp-area="Identity"
+      asp-page="/Account/Logout"
+      asp-route-returnUrl="/" class="me-3">
+
+          <button type="submit"
+                class="btn btn-outline-light btn-sm">
+            Logout
+        </button>
+    </form>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-2 bg-light min-vh-100 p-3">
+            <ul class="nav flex-column">
+                @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="/Admin/Admin/Dashboard">Dashboard</a>
+                    </li>
+                }
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="/Admin/Users/Index">Users</a>
+                </li>
+                @if (User.IsInRole("Admin"))
+                {
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="/Admin/Product/Index">Products</a>
+                    </li>
+                }
+                
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-10 p-4">
+            @RenderBody()
+        </div>
+
+    </div>
+</div>
+
+@RenderSection("Scripts", required: false)
+</body>
+</html>

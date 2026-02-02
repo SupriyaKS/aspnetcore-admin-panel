@@ -1,0 +1,18 @@
+﻿@page
+@model AdminPanel.Areas.Identity.Pages.Account.LoginModel
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <div>
+        <label asp-for="Input.Email"></label>
+        <input asp-for="Input.Email" />
+    </div>
+
+    <div>
+        <label asp-for="Input.Password"></label>
+        <input asp-for="Input.Password" type="password" />
+    </div>
+
+    <button type="submit">Login</button>
+</form>
